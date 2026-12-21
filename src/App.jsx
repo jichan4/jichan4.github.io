@@ -17,7 +17,7 @@ export default function App() {
     onCleanup(()=>{observer.disconnect();media.removeEventListener("change",sync)});
   });
   return (
-    <div class="portfolio" classList={{light:!dark(),still:!motion()}}>
+    <div class={["portfolio", {light:!dark(),still:!motion()}]}>
 
   <a class="ui-skip" href="#main">본문 바로가기</a>
   <header class="ui-header">
