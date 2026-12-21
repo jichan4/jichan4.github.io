@@ -13,7 +13,8 @@
   },
   "dependencies": {
     "solid-js": "2.0.6",
-    "@solidjs/web": "2.0.6"
+    "@solidjs/web": "2.0.6",
+    "three": "0.180.0"
   },
   "devDependencies": {
     "@solidjs/vite-plugin": "3.0.1",
