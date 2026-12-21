@@ -1,4 +1,4 @@
-import { createSignal, Show, onMount, onCleanup } from "solid-js";
+import { createSignal, Show, onCleanup } from "solid-js";
 import Network from "./Network.jsx";
 
 export default function App() {
@@ -7,14 +7,17 @@ export default function App() {
 
   const [dark,setDark]=createSignal(true);
   const [motion,setMotion]=createSignal(true);
-  onMount(()=>{
+  let disposed=false, cleanup=()=>{};
+  onCleanup(()=>{disposed=true;cleanup()});
+  queueMicrotask(()=>{
+    if(disposed)return;
     const media=matchMedia("(prefers-reduced-motion: reduce)");
     setMotion(!media.matches);
     const sync=()=>setMotion(!media.matches);
     media.addEventListener("change",sync);
     const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("revealed");observer.unobserve(e.target)}}),{threshold:0.08});
     document.querySelectorAll(".ui-section").forEach(el=>{el.classList.add("reveal");observer.observe(el)});
-    onCleanup(()=>{observer.disconnect();media.removeEventListener("change",sync)});
+    cleanup=()=>{observer.disconnect();media.removeEventListener("change",sync)};
   });
   return (
     <div class={["portfolio", {light:!dark(),still:!motion()}]}>
